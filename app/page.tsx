@@ -4,8 +4,8 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/data/site";
-import { academy } from "@/data/schedule";
 import { orgLogos } from "@/data/orgLogos";
+import { partners } from "@/data/partners";
 import { boardMembers } from "@/data/team";
 
 /** Advisory roles read "Title, Organization" — take the part after the last
@@ -90,97 +90,89 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* The fall's headline program, set like a printed syllabus: the
-          lineup is the content, so it gets the width and the type, and the
-          logistics fold into one sentence instead of a stat row. No card, no
-          eyebrow labels — the photo hero is the page's only saturated block. */}
-      <section id="academy" className="border-y border-border/60 bg-card py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-            <h2 className="font-heading text-4xl font-black text-foreground sm:text-5xl">
-              {academy.title}
+      {/* The pitch to funds. */}
+      <section className="border-y border-border/60 bg-card py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <Reveal>
+            <h2 className="font-heading text-3xl font-bold leading-tight text-tufts-blue sm:text-4xl">
+              Your sourcing partner in Boston
             </h2>
-            <div>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                {academy.description} Sessions start at{" "}
-                <span className="whitespace-nowrap text-foreground">
-                  {academy.slot}
-                </span>{" "}
-                in <span className="text-foreground">{academy.location}</span>;
-                dates are listed below.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button
-                  size="lg"
-                  className="bg-tufts-blue text-white hover:bg-tufts-blue/90"
-                  nativeButton={false}
-                  render={
-                    <a href={site.elist} target="_blank" rel="noopener noreferrer" />
-                  }
-                >
-                  Get session reminders <ArrowRight className="size-4" />
-                </Button>
-                <a
-                  href={site.luma}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-tufts-blue underline decoration-tufts-blue/30 underline-offset-4 transition-colors hover:decoration-tufts-blue"
-                >
-                  RSVP on Luma
-                </a>
-              </div>
+            <p className="mt-5 text-lg leading-relaxed text-foreground">
+              We give venture funds a direct line into Boston&apos;s strengths
+              in biotech, robotics, and deep tech. Our work is pro bono.
+            </p>
+
+            <h3 className="font-heading mt-10 text-lg font-bold text-foreground">
+              Deal sourcing
+            </h3>
+            <p className="mt-2 leading-relaxed text-muted-foreground">
+              Boston founders screened against your thesis, from Tufts, Harvard,
+              MIT, BC, BU, and Northeastern. We find them at conferences, demo
+              days, pitch competitions, and hackathons.
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button
+                size="lg"
+                className="bg-tufts-blue text-white hover:bg-tufts-blue/90"
+                nativeButton={false}
+                render={<Link href="/partner" />}
+              >
+                How partnerships work <ArrowRight className="size-4" />
+              </Button>
+              <Link
+                href="/work"
+                className="text-sm font-semibold text-tufts-blue underline decoration-tufts-blue/30 underline-offset-4 transition-colors hover:decoration-tufts-blue"
+              >
+                See our work
+              </Link>
             </div>
           </Reveal>
 
-          {/* Date, speaker, topic across on desktop; on phones the date
-              holds the left column and the speaker and topic stack beside
-              it. Every session names its weekday under the date, because
-              sessions fall on different nights. */}
-          <Reveal delay={0.1} className="mt-16">
-            <h3 className="font-heading text-lg font-bold text-foreground">
-              {academy.term} speakers
-            </h3>
-            <ol className="mt-4 border-t-2 border-foreground">
-              {academy.speakers.map((s) => (
-                <li
-                  key={s.date}
-                  className="grid grid-cols-[5rem_1fr] gap-x-6 gap-y-3 border-b border-border py-5 lg:grid-cols-[7rem_24rem_1fr] lg:items-center"
-                >
-                  <p className="row-span-2 font-heading text-xl font-bold tabular-nums text-tufts-blue lg:row-span-1">
-                    {s.date}
-                    <span className="block text-sm font-semibold text-tufts-brown">
-                      {s.day}
-                    </span>
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden bg-secondary">
-                      <Image
-                        src={s.image}
-                        alt={s.speaker}
-                        fill
-                        sizes="56px"
-                        className="object-cover"
-                        style={{ objectPosition: "50% 25%" }}
-                      />
-                    </div>
-                    <div>
-                      <p className="font-heading text-lg font-bold leading-snug text-foreground">
-                        {s.speaker}
-                      </p>
-                      <p className="text-sm leading-snug text-muted-foreground">
-                        {s.role}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="col-start-2 leading-snug text-muted-foreground lg:col-start-auto">
-                    {s.topic}
-                  </p>
-                </li>
-              ))}
-            </ol>
+          <Reveal
+            variant="fade"
+            delay={0.1}
+            className="relative aspect-[4/3] overflow-hidden bg-secondary lg:aspect-[5/6]"
+          >
+            <Image
+              src="/images/boston-aerial.jpg"
+              alt="The Boston skyline and the Charles River"
+              fill
+              // Wider than the box: the crop only shows part of a panorama.
+              sizes="(min-width: 1024px) 1400px, 170vw"
+              className="object-cover"
+              style={{ objectPosition: "58% 50%" }}
+            />
           </Reveal>
         </div>
       </section>
+
+      {/* Funds we work with. Hidden until data/partners.ts has an entry. */}
+      {partners.length > 0 && (
+        <section className="border-b border-border/60 py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <Reveal>
+              <h2 className="font-heading text-center text-2xl font-bold text-foreground sm:text-3xl">
+                Our Partners
+              </h2>
+              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-16 gap-y-10">
+                {partners.map((partner) => (
+                  <li key={partner.name}>
+                    <Image
+                      src={partner.src}
+                      alt={partner.name}
+                      width={partner.width}
+                      height={partner.height}
+                      className="w-auto max-w-full"
+                      style={{ height: `${2.5 * (partner.scale ?? 1)}rem` }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
@@ -193,12 +185,11 @@ export default function Home() {
           {/* Marquee: one duplicated row on a translating track, so the loop
               is seamless without JS. Overflow-x clipped with the padding
               inside so logos never kiss the viewport edge. The animation is
-              applied via marquee-track/motion-safe in globals-land classes;
-              hover pauses it (a held marquee reads as courtesy, a frozen one
-              as a bug). */}
+              applied via marquee-track/motion-safe in globals-land classes
+              and keeps running on hover. */}
           <Reveal delay={0.1} className="marquee-band mt-8">
             <ul className="flex overflow-hidden">
-              <li className="marquee-track flex shrink-0 items-center gap-10 pr-10 motion-safe:animate-[marquee-left_40s_linear_infinite] motion-safe:hover:[animation-play-state:paused]">
+              <li className="marquee-track flex shrink-0 items-center gap-10 pr-10 motion-safe:animate-[marquee-left_40s_linear_infinite]">
                 {[...advisoryOrgs, ...advisoryOrgs].map((org, i) => {
                   const logo = orgLogos[org];
                   return (

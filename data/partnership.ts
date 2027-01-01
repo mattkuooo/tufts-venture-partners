@@ -53,3 +53,62 @@ export const partnershipTerms = [
       "The work does not land back on your team: direction at the start of a cycle, questions through the pod lead, output already reviewed.",
   },
 ];
+
+export const partnershipExchange = [
+  {
+    title: "You share",
+    description:
+      "Your thesis, verticals, and screening criteria, plus feedback on the founders we send.",
+  },
+  {
+    title: "You receive",
+    description:
+      "Verified Boston founders, market maps, and a semester report.",
+  },
+  {
+    title: "Your team",
+    description: "A Senior Associate, an Associate, and four to seven analysts.",
+  },
+];
+
+export const partnershipTimeline = [
+  {
+    when: "Week 1",
+    title: "Kickoff",
+    description: "We calibrate to your thesis and criteria.",
+  },
+  {
+    when: "Weeks 2–9",
+    title: "Pipeline calls",
+    description: "We meet with your team every one or two weeks.",
+  },
+  {
+    when: "Week 10",
+    title: "Semester report",
+    description: "The companies we agreed on, compiled for you.",
+  },
+];
+
+export const reviewSteps = [
+  {
+    title: "Source",
+    description: "Outreach, founder events, and campus pipelines.",
+  },
+  {
+    title: "Intro call",
+    description: "An analyst and an Associate meet the founder.",
+  },
+  {
+    title: "Sourcing report",
+    description: "A Senior Associate decides whether it moves forward.",
+  },
+  {
+    title: "Pitch and memo",
+    description:
+      "The team pitches the club and investment committee while drafting the memo.",
+  },
+  {
+    title: "Semester report",
+    description: "The companies we agreed on go to you.",
+  },
+];

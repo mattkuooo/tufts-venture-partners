@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -12,14 +12,12 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { faqItems } from "@/data/faq";
 import { recruitmentSteps } from "@/data/recruitment";
-import { academy, fallTimeline } from "@/data/schedule";
 import { site } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Get Involved",
   description:
-    "How to join Tufts Venture Partners: the fall timeline, how to become an analyst, and FAQ.",
+    "How to join Tufts Venture Partners: how analyst recruitment works, and FAQ.",
 };
 
 /** Links in the hero sit on navy, so the blue link colour would vanish. */
@@ -29,7 +27,7 @@ const heroLink =
 export default function ApplyPage() {
   return (
     <>
-      <PageHero eyebrow={`${academy.term} Recruitment`} title="Get Involved">
+      <PageHero eyebrow="Recruitment" title="Get Involved">
         Follow us on{" "}
         <a
           href={site.instagram}
@@ -53,112 +51,51 @@ export default function ApplyPage() {
           {site.email}
         </a>
         .
-        {/* The page is long and the steps to join sit near the bottom, so the
-            header points straight at them. */}
-        <div className="mt-7">
-          <Button
-            size="lg"
-            className="bg-white text-tufts-blue hover:bg-white/90"
-            nativeButton={false}
-            render={<a href="#join" />}
-          >
-            How to join <ArrowDown className="size-4" />
-          </Button>
-        </div>
       </PageHero>
 
-      {/* Replaces the old five-step recruitment timeline. Reads left to right
-          as one run so the shape of the term is legible before any of the
-          words are: a stretch of speakers, a stretch of cases, then the two
-          payoffs. The tail fades because the last milestone sits beyond the
-          term rather than inside it. Leads the page because the dates are the
-          one thing a visitor cannot get anywhere else. */}
-      <section className="border-b border-border/60 py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <SectionHeading title="Fall 2026 Timeline" />
-          </Reveal>
-
-          <div className="mt-10 rounded-2xl bg-tufts-blue/[0.05] px-6 py-12 sm:px-10">
-            <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-              {fallTimeline.map((milestone, i) => {
-                const isFirst = i === 0;
-                const isLast = i === fallTimeline.length - 1;
-                return (
-                  <Reveal
-                    as="li"
-                    key={milestone.title}
-                    delay={i * 0.08}
-                    className="flex flex-col items-center text-center"
-                  >
-                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.15em] text-tufts-blue/70">
-                      {milestone.when}
-                    </p>
-
-                    {/* Half-segments rather than one line behind the row, so
-                        the rule always meets the marker centre without a magic
-                        offset. Overshoot into the column gap is deliberate:
-                        the halves have to bridge it to read as one line. lg
-                        only — stacked, a horizontal rule points into nothing. */}
-                    <div className="relative mt-4 flex h-4 w-full items-center justify-center">
-                      {!isFirst && (
-                        <span
-                          aria-hidden
-                          className="absolute -left-6 right-1/2 hidden h-px bg-tufts-blue/35 lg:block"
-                        />
-                      )}
-                      {!isLast && (
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "absolute -right-6 left-1/2 hidden h-px lg:block",
-                            // The leg into the post-term milestone reads as a
-                            // continuation, not part of the run.
-                            i === fallTimeline.length - 2
-                              ? "bg-gradient-to-r from-tufts-blue/35 to-tufts-blue/5"
-                              : "bg-tufts-blue/35"
-                          )}
-                        />
-                      )}
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "relative z-10 size-4 rounded-full",
-                          milestone.major
-                            ? "bg-tufts-blue ring-4 ring-tufts-blue/15"
-                            : "border-2 border-tufts-blue bg-card"
-                        )}
-                      />
-                    </div>
-
-                    <h3 className="font-heading mt-4 text-base font-bold leading-snug text-tufts-blue">
-                      {milestone.title}
-                    </h3>
-                  </Reveal>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* The analyst track, which takes an application. There is no
-          application link until spring, so the action is the e-list rather
-          than a dead "Apply" button. */}
+      {/* Recruitment is closed, so the action is the E-list rather than a
+          dead "Apply" button. */}
       <section id="join" className="py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <SectionHeading title="Become an Analyst" />
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Analysts do the work behind our partnerships: live sourcing,
-              diligence, and market research for the funds we work with, with
-              mentorship from the board and our advisors. We recruit at the
-              start of each semester, and the next cohort begins in Spring
-              2027. No finance background needed.
-            </p>
+          <Reveal
+            className="flex flex-col gap-6 rounded-2xl bg-tufts-blue/[0.05] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+          >
+            <div>
+              <h2 className="font-heading text-xl font-bold text-foreground">
+                Our next recruitment will be in Fall 2027
+              </h2>
+              <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
+                Join the E-list to hear when applications open.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Button
+                size="lg"
+                className="bg-tufts-blue text-white hover:bg-tufts-blue/90"
+                nativeButton={false}
+                render={
+                  <a href={site.elist} target="_blank" rel="noopener noreferrer" />
+                }
+              >
+                Join the E-list <ArrowRight className="size-4" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                nativeButton={false}
+                render={<a href={`mailto:${site.email}`} />}
+              >
+                Email us
+              </Button>
+            </div>
           </Reveal>
 
-          <ol className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+          <Reveal>
+            <h2 className="font-heading mt-14 text-xl font-bold text-foreground">
+              How recruitment works
+            </h2>
+          </Reveal>
+          <ol className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
             {recruitmentSteps.map((step, i) => (
               <Reveal
                 as="li"
@@ -178,41 +115,6 @@ export default function ApplyPage() {
               </Reveal>
             ))}
           </ol>
-
-          <Reveal
-            delay={0.1}
-            className="mt-12 flex flex-col gap-6 rounded-2xl bg-tufts-blue/[0.05] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
-          >
-            <div>
-              <h3 className="font-heading text-xl font-bold text-foreground">
-                Applications open at the start of the spring semester
-              </h3>
-              <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
-                Join the e-list to hear when they do, along with the date of
-                the spring GIM.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Button
-                size="lg"
-                className="bg-tufts-blue text-white hover:bg-tufts-blue/90"
-                nativeButton={false}
-                render={
-                  <a href={site.elist} target="_blank" rel="noopener noreferrer" />
-                }
-              >
-                Join the e-list <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                nativeButton={false}
-                render={<a href={`mailto:${site.email}`} />}
-              >
-                Email us
-              </Button>
-            </div>
-          </Reveal>
         </div>
       </section>
 
