@@ -10,7 +10,7 @@ export const eventAreas: EventArea[] = [
   {
     title: "TVP Academy",
     description:
-      "Our training program, open to all Tufts students with no experience needed. Guest speakers walk you through how venture capital works, then we work through case studies together and finish with a Pitch Night.",
+      "Our fall training program, open to all Tufts students with no experience needed. Guest speakers walk you through how venture capital works, then we work through case studies together and finish with a Pitch Night.",
     image: "/images/academy.jpg",
   },
   {

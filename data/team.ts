@@ -23,27 +23,6 @@ export const boardMembers: BoardMember[] = [
     href: "https://www.linkedin.com/in/catherine-samaan-07264b221/",
   },
   {
-    name: "Cooper Kolehmainen",
-    role: "SVP, Investment Strategy",
-    group: "Executive Board",
-    image: "/images/board-2026/cooper_kolehmainen.jpg",
-    href: "https://www.linkedin.com/in/cooper-kolehmainen/",
-  },
-  {
-    name: "Alex Robbins",
-    role: "SVP, Investment Strategy",
-    group: "Executive Board",
-    image: "/images/board-2026/alex_robbins.jpg",
-    href: "https://www.linkedin.com/in/alexander-h-robbins/",
-  },
-  {
-    name: "Harry Lynch",
-    role: "VP, Academy",
-    group: "Executive Board",
-    image: "/images/board-2026/harry_lynch.jpg",
-    href: "https://www.linkedin.com/in/harry-lynch/",
-  },
-  {
     name: "Sofia Alvazzi",
     role: "VP, Client Relations",
     group: "Executive Board",
@@ -70,6 +49,31 @@ export const boardMembers: BoardMember[] = [
     group: "Executive Board",
     image: "/images/board-2026/michael_williamson.jpg",
     href: "https://www.linkedin.com/in/michael-williamson-473267321/",
+  },
+  {
+    name: "Hayden Jones",
+    role: "VP, Investment Strategy",
+    group: "Executive Board",
+  },
+  {
+    name: "Elchin Alishov",
+    role: "VP, Investment Strategy",
+    group: "Executive Board",
+    image: "/images/board-2026/elchin_alishov.jpg",
+  },
+  {
+    name: "Cooper Kolehmainen",
+    role: "Senior Advisor",
+    group: "Executive Board",
+    image: "/images/board-2026/cooper_kolehmainen.jpg",
+    href: "https://www.linkedin.com/in/cooper-kolehmainen/",
+  },
+  {
+    name: "Alex Robbins",
+    role: "Senior Advisor",
+    group: "Executive Board",
+    image: "/images/board-2026/alex_robbins.jpg",
+    href: "https://www.linkedin.com/in/alexander-h-robbins/",
   },
   {
     name: "Ross Leav",
@@ -115,7 +119,7 @@ export const boardMembers: BoardMember[] = [
   },
   {
     name: "Troy Simpson",
-    role: "Investor, Boston Seed Capital",
+    role: "Principal, Boston Seed Capital",
     group: "Advisory Board",
     image: "/images/troy_simpson.jpg",
     imagePosition: "50% 50%",

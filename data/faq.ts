@@ -12,7 +12,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What year should I be to apply?",
     answer:
-      "For Fall 2026, we are offering TVP Academy, which is open to Tufts students from any year. For Spring 2027 Analysts, we primarily recruit first-years and sophomores so members have multiple semesters to grow into leadership roles, but we consider strong applicants from any year.",
+      "We primarily recruit first-years and sophomores so members have multiple semesters to grow into leadership roles, but we consider strong applicants from any year. TVP Academy, our fall training program, is open to all Tufts students.",
   },
   {
     question: "How much time does membership require?",
@@ -27,6 +27,6 @@ export const faqItems: FaqItem[] = [
   {
     question: "When do you recruit?",
     answer:
-      "We usually recruit analysts at the start of each semester. This fall we're running TVP Academy instead, so the next analyst cohort starts in Spring 2027. Follow our Instagram or LinkedIn for exact dates and info session details.",
+      "Our Spring 2027 analyst class is already full, so our next recruitment is in Fall 2027. Join our E-list or follow our Instagram or LinkedIn for exact dates.",
   },
 ];

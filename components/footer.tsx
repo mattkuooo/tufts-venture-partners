@@ -76,7 +76,7 @@ export function Footer() {
               {site.email}
             </a>
 
-            {/* Both ways to join, side by side. The e-list stays the primary
+            {/* Both ways to join, side by side. The E-list stays the primary
                 action; Slack sits beside it in the outline treatment. */}
             <div className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
               <Button
@@ -87,7 +87,7 @@ export function Footer() {
                   <a href={site.elist} target="_blank" rel="noopener noreferrer" />
                 }
               >
-                Join the e-list
+                Join the E-list
               </Button>
               <Button
                 size="sm"

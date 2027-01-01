@@ -160,8 +160,7 @@
   }
 }
 
-/* One slow leftward pass for the advisory logo band. Pause rather than stop
-   on hover: a frozen marquee reads as a bug, a held one reads as courtesy. */
+/* One slow leftward pass for the advisory logo band. */
 @keyframes marquee-left {
   from {
     transform: translateX(0);

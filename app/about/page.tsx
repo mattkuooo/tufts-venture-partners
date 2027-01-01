@@ -1,8 +1,10 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { analystClass } from "@/data/analysts";
 import { boardGroups, boardMembers, type BoardMember } from "@/data/team";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +26,8 @@ function MemberCard({
   const card = (
     <>
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary">
-        {member.image ? (
+        {/* No photo yet: the tile stays blank. */}
+        {member.image && (
           <Image
             src={member.image}
             alt={member.name}
@@ -33,18 +36,6 @@ function MemberCard({
             className="object-cover"
             style={{ objectPosition: member.imagePosition ?? "50% 20%" }}
           />
-        ) : (
-          <div
-            className={cn(
-              "flex size-full items-center justify-center text-2xl font-semibold text-white",
-              index % 2 === 0 ? "bg-tufts-blue" : "bg-tufts-brown"
-            )}
-          >
-            {member.name
-              .split(" ")
-              .map((n) => n[0])
-              .join("")}
-          </div>
         )}
       </div>
       <p
@@ -81,6 +72,35 @@ function MemberCard({
   );
 }
 
+/** One group photo rather than a card per analyst. */
+function AnalystClassPhoto() {
+  if (!analystClass.image) return null;
+
+  return (
+    <div className="mt-14">
+      <SectionHeading title={analystClass.title} />
+      <div className="relative mt-6 aspect-[3/2] overflow-hidden bg-secondary">
+        <Image
+          src={analystClass.image}
+          alt={`The ${analystClass.title}`}
+          fill
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          className="object-cover"
+        />
+      </div>
+      {analystClass.names.length > 0 && (
+        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
+          {analystClass.names.map((name) => (
+            <li key={name} className="text-foreground">
+              {name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -99,53 +119,48 @@ export default function AboutPage() {
           const isScroller = group === "Advisory Board";
 
           return (
-            <div key={group} className="mt-14 first:mt-0">
-              <SectionHeading
-                title={group}
-                tone={groupIndex % 2 === 0 ? "blue" : "brown"}
-              />
+            <Fragment key={group}>
+              <div className="mt-14 first:mt-0">
+                <SectionHeading
+                  title={group}
+                  tone={groupIndex % 2 === 0 ? "blue" : "brown"}
+                />
 
-              {isScroller ? (
-                <div className="mt-6">
-                  <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
-                    {members.map((member, i) => (
-                      <div
-                        key={member.name}
-                        className="w-[200px] shrink-0 snap-start sm:w-[220px]"
-                      >
-                        <MemberCard
-                          member={member}
-                          index={i}
-                          sizes="(min-width: 640px) 220px, 200px"
-                        />
-                      </div>
-                    ))}
+                {isScroller ? (
+                  <div className="mt-6">
+                    <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
+                      {members.map((member, i) => (
+                        <div
+                          key={member.name}
+                          className="w-[200px] shrink-0 snap-start sm:w-[220px]"
+                        >
+                          <MemberCard
+                            member={member}
+                            index={i}
+                            sizes="(min-width: 640px) 220px, 200px"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Scroll for more &rarr;
+                    </p>
                   </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Scroll for more &rarr;
-                  </p>
-                </div>
-              ) : (
-                /* Leadership row of four, then everyone else five across.
-                   Every card spans the same 4 of 20 columns so the rows
-                   match in size; the first row starts at column 3 to sit
-                   centered over the five below. */
-                <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-20">
-                  {members.map((member, i) => (
-                    <div
-                      key={member.name}
-                      className={cn("lg:col-span-4", i === 0 && "lg:col-start-3")}
-                    >
+                ) : (
+                  <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5">
+                    {members.map((member, i) => (
                       <MemberCard
+                        key={member.name}
                         member={member}
                         index={i}
                         sizes="(min-width: 1024px) 210px, 50vw"
                       />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {group === "Executive Board" && <AnalystClassPhoto />}
+            </Fragment>
           );
         })}
       </section>
