@@ -54,12 +54,13 @@ export const boardMembers: BoardMember[] = [
     name: "Hayden Jones",
     role: "VP, Investment Strategy",
     group: "Executive Board",
+    image: "/images/board-2026/hayden_jones_v2.jpg",
   },
   {
     name: "Elchin Alishov",
     role: "VP, Investment Strategy",
     group: "Executive Board",
-    image: "/images/board-2026/elchin_alishov.jpg",
+    image: "/images/board-2026/elchin_alishov_v2.jpg",
   },
   {
     name: "Cooper Kolehmainen",
